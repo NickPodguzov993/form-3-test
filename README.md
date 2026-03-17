@@ -1,73 +1,194 @@
-# React + TypeScript + Vite
+# Loan Application SPA
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Тестовое задание для frontend-разработчика на React + TypeScript.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Описание проекта
 
-## React Compiler
+Одностраничное приложение (SPA), состоящее из трех последовательных форм для сбора данных пользователя:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Личные данные
+2. Адрес и место работы
+3. Параметры займа
 
-## Expanding the ESLint configuration
+После успешной отправки данных на тестовый API отображается модальное окно с итоговым результатом:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+> Поздравляем, **Фамилия Имя**. Вам одобрена **сумма** на **срок** дней.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Функциональность
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+* 3 последовательных шага формы
+* маршрутизация через React Router
+* валидация всех обязательных полей
+* сохранение данных между шагами
+* возврат назад без потери введенных данных
+* загрузка списка мест работы через API
+* повторное использование загруженных данных (без повторных запросов)
+* отправка заявки через тестовый API
+* отображение модального окна после успешной отправки
+* обработка ошибок API
+* защита маршрутов (невозможно перейти на следующий шаг без заполнения предыдущего)
+* отображение loader при загрузке данных
+* блокировка кнопок во время отправки
+
+---
+
+## Стек технологий
+
+* React
+* TypeScript
+* React Router
+* React Hook Form
+* Zustand
+* Bootstrap
+* Vite
+
+---
+
+## Обоснование выбора библиотек
+
+**React Hook Form**
+Использован для удобной работы с формами и валидацией. Позволяет сократить boilerplate и улучшить производительность.
+
+**Zustand**
+Использован для хранения состояния всех шагов формы. Позволяет избежать prop drilling и упростить управление данными.
+
+**React Router**
+Использован для реализации пошаговой навигации между формами.
+
+**Bootstrap**
+Использован для быстрой базовой стилизации интерфейса.
+
+---
+
+## Используемые API
+
+### Получение списка категорий (место работы)
+
+GET https://dummyjson.com/products/category-list
+
+### Отправка заявки
+
+POST https://dummyjson.com/products/add
+
+Пример тела запроса:
+
+```json
+{
+  "title": "Ivan Ivanov"
+}
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Структура проекта
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+src/
+  api/
+    loanApi.ts
+  app/
+    router.tsx
+    store.ts
+  components/
+    ConfirmModal.tsx
+    Layout.tsx
+    Stepper.tsx
+    FormActions.tsx
+    StepGuard.tsx
+  pages/
+    Step1Page.tsx
+    Step2Page.tsx
+    Step3Page.tsx
+    NotFoundPage.tsx
+  types/
+    form.ts
+  utils/
+    formatCategory.ts
+  validation/
+    rules.ts
+  App.tsx
+  main.tsx
+  index.css
 ```
+
+---
+
+## Установка и запуск
+
+### Установка зависимостей
+
+```bash
+npm install
+```
+
+### Запуск проекта
+
+```bash
+npm run dev
+```
+
+### Сборка проекта
+
+```bash
+npm run build
+```
+
+### Предпросмотр сборки
+
+```bash
+npm run preview
+```
+
+---
+
+## Как проверить работу
+
+1. Заполнить форму 1 (личные данные)
+2. Перейти на форму 2
+3. Выбрать место работы и указать адрес
+4. Перейти на форму 3
+5. Выбрать сумму и срок займа
+6. Нажать "Подать заявку"
+7. Убедиться, что появилось модальное окно с результатом
+
+---
+
+## Особенности реализации
+
+* Данные формы сохраняются в глобальном состоянии
+* Используется единый store для всех шагов
+* API-запрос категорий выполняется один раз и кэшируется
+* Реализована защита маршрутов через StepGuard
+* Валидация вынесена в отдельный модуль
+* Используются переиспользуемые компоненты (Layout, FormActions)
+* UI адаптирован под разные размеры экранов
+
+---
+
+## Время выполнения
+
+Пример: **5–7 часов**
+
+---
+
+## Использование ИИ
+
+При выполнении задания использовалась модель:
+
+**GPT-5.3 / GPT-5.4 Thinking**
+
+ИИ использовался для:
+
+* проектирования архитектуры приложения
+* генерации шаблонного кода
+* помощи в отладке ошибок
+* оформления README
+
+Финальная реализация, интеграция и тестирование выполнены вручную.
+
+---
+
